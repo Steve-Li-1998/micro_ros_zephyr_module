@@ -4,8 +4,19 @@
 	status = "okay";
 };
 
-/* Event source "tof": a VL53L0X on I2C0, which the board has on
- * GPIO6 (SDA) and GPIO7 (SCL). */
+/* Event source "tof": a VL53L0X on I2C0, moved from the board's GPIO6 and
+ * GPIO7 to GPIO23 (SDA) and GPIO22 (SCL). */
+&pinctrl {
+	i2c0_default: i2c0_default {
+		group1 {
+			pinmux = <I2C0_SDA_GPIO23>, <I2C0_SCL_GPIO22>;
+			bias-pull-up;
+			drive-open-drain;
+			output-high;
+		};
+	};
+};
+
 &i2c0 {
 	vl53l0x: vl53l0x@29 {
 		compatible = "st,vl53l0x";
